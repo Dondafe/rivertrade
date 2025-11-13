@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Register</title>
+  <link rel="stylesheet" href="auth.css" />
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <img src="./Icons/logo-88256519050c5e84fcbd2120a81b2097.svg" alt="">
+      <ul>
+        <li class="botton"><a href="index.html">HOME</a></li>
+        <li><a href="auth.html#login">LOGIN</a></li>
+        <li><a href="auth.html#register">REGISTER</a></li>
+      </ul>
+    </nav>
+
+
+
+    <!-- TradingView Widget BEGIN -->
+    <div class="tradingview-widget-container"
+      style="background: rgb(130, 114, 97); height: unset !important; overflow: hidden;">
+      <div class="tradingview-widget-container__widget"></div>
+      <div class="tradingview-widget-copyright"><a href="#" rel="noopener" target="_blank"><span
+            class="blue-text">Ticker Tape</span></a> by TradingView</div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js"
+        async>
+          {
+            "symbols";[
+              {
+                "title": "S&P 500",
+                "proName": "OANDA:SPX500USD"
+              },
+              {
+                "title": "Nasdaq 100",
+                "proName": "OANDA:NAS100USD"
+              },
+              {
+                "title": "EUR/USD",
+                "proName": "FX_IDC:EURUSD"
+              },
+              {
+                "title": "BTC/USD",
+                "proName": "BITSTAMP:BTCUSD"
+              },
+              {
+                "title": "ETH/USD",
+                "proName": "BITSTAMP:ETHUSD"
+              }
+            ],
+              "colorTheme"; "dark",
+                "isTransparent"; true,
+                  "displayMode"; "adaptive",
+                    "locale"; "en"
+          }
+        </script>
+    </div>
+    <!-- TradingView Widget END -->
+    <!-- <h1></h1> -->
+  </header>
+  <div class="body">
+    <div class="container">
+      <div class="tab-buttons">
+        <button id="registerTab" class="active">Register</button>
+        <button id="loginTab">Sign In</button>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registerForm" class="form active">
+        <div class="input-row row-one">
+          <div class="input-group">
+            <label>First Name <sup>*</sup></label>
+            <input type="text" required />
+          </div>
+          <div class="input-group">
+            <label>Last Name<sup>*</sup></label>
+            <input type="text" required />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Email Address<sup>*</sup></label>
+          <input type="email" required />
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label>Country of Residence*</label>
+            <input type="text" placeholder="Search Country" required />
+          </div>
+          <div class="input-group">
+            <label>Country Code*</label>
+            <input type="text" required />
+          </div>
+          <div class="input-group">
+            <label>Phone Number*</label>
+            <input type="tel" required />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Main Currency*</label>
+          <select required>
+            <option value="">Select Currency</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+          </select>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" required />
+          </div>
+          <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" required />
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="bonus" />
+          <label for="bonus">I want to receive Deposit bonus promotions</label>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="policy" />
+          <label for="policy">I have read and accept the Treat Client Fairly Policy, Fisk Disclosure Statement, Privacy
+            Policy, Cient Funding and Withdrawal Policy, Cient Agreement. Confictofinterest Management Policy, Complaint
+            Policy, Best Execution Policy, Client Identification Policy, Stafutory Disclosure and the Cient Acceptance
+            Policy.</label>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="agree" />
+          <label for="agree">I hereby acknowledge and agree that the company will keep and process my Personal Data for
+            regulatory purpose in accordance with GDPR</label>
+        </div>
+
+
+        <div class="captcha-container">
+          <!--
+            Using Google's reCAPTCHA test site key for local development.
+            The test key always passes verification and is safe to use on localhost:
+            Site key: 6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+            Secret key: 6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
+            Replace with your production site key when deploying and configure domains
+            in the Google reCAPTCHA admin console.
+          -->
+          <!--
+            You can put your production site key into the `data-prod-sitekey` attribute below
+            (leave blank for now). The JS will prefer it in non-dev environments.
+            Example: data-prod-sitekey="YOUR_PRODUCTION_SITE_KEY"
+          -->
+          <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-prod-sitekey=""></div>
+        </div>
+        <button type="submit" class="btn">Register</button>
+
+        <p class="signin-text">
+          Already registered?
+          <a href="auth.html#login" id="signinLink">Sign In Here</a>
+        </p>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="form">
+        <div class="input-group">
+          <label>Email Address*</label>
+          <input type="email" required />
+        </div>
+        <div class="input-group">
+          <label>Password*</label>
+          <input type="password" required />
+        </div>
+
+                <div class="options">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <div class="captcha-container">
+          <!--
+            Using Google's reCAPTCHA test site key for local development.
+            The test key always passes verification and is safe to use on localhost:
+            Site key: 6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+            Secret key: 6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
+            Replace with your production site key when deploying and configure domains
+            in the Google reCAPTCHA admin console.
+          -->
+          <!--
+            You can put your production site key into the `data-prod-sitekey` attribute below
+            (leave blank for now). The JS will prefer it in non-dev environments.
+            Example: data-prod-sitekey="YOUR_PRODUCTION_SITE_KEY"
+          -->
+          <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-prod-sitekey=""></div>
+        </div>
+        <button type="submit" class="btn">Sign In</button>
+              <p class="signup-text">
+        Don’t have an account? <a href="#">Sign up</a>
+      </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoinMarketCap A.I. Chatbot</title>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">River Chatbot</div>
+    <div class="chat-body" id="chatBody">
+      <div class="message">
+        <div class="bot-icon">M</div>
+        <div class="bubble">
+          <strong>Hi! 👋</strong><br><br>
+          I'm <strong>RiverCoinMarketCap's A.I. Chatbot</strong>, trained with crypto knowledge.
+          Ask me about crypto prices, e.g. “What's the price of Bitcoin?” 💬
+        </div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Ask about a crypto..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+  <script src="chatbot.js"></script>
+</body>
+
+</html>
